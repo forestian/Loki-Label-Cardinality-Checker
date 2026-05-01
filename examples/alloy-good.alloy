@@ -1,0 +1,16 @@
+loki.process "app" {
+  stage.json {
+    expressions = {
+      level = "level"
+      message = "message"
+    }
+  }
+
+  stage.labels {
+    values = {
+      level = ""
+      service = ""
+      namespace = ""
+    }
+  }
+}

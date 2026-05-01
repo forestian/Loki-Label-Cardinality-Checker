@@ -1,0 +1,18 @@
+.gocache/
+.gomodcache/
+coverage.out
+report.md
+loki-label-checker
+loki-label-checker.exe
+
+# Local secrets and credentials
+.env
+.env.*
+*.env
+*token*
+*secret*
+*credential*
+*credentials*
+*kubeconfig*
+kubeconfig
+.kube/

@@ -1,0 +1,35 @@
+server:
+  http_listen_port: 9080
+
+positions:
+  filename: /tmp/positions.yaml
+
+clients:
+  - url: http://loki:3100/loki/api/v1/push
+
+scrape_configs:
+  - job_name: risky-app-logs
+    static_configs:
+      - targets:
+          - localhost
+        labels:
+          job: risky-app
+          pod_uid: abc123
+          container_id: deadbeef
+          pod: checkout-7d8f6b
+          __path__: /var/log/pods/*/*.log
+    pipeline_stages:
+      - json:
+          expressions:
+            level: level
+            user_id: user_id
+            request_id: request_id
+      - regex:
+          expression: '.*trace_id=(?P<trace_id>[a-zA-Z0-9-]+).*'
+      - labels:
+          level:
+          request_id:
+          user_id:
+          path:
+          client_ip:
+          pod:

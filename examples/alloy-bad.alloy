@@ -1,0 +1,31 @@
+loki.process "app" {
+  stage.json {
+    expressions = {
+      request_id = "request_id"
+      user_id = "user_id"
+    }
+  }
+
+  stage.regex {
+    expression = ".*trace_id=(?P<trace_id>.*)"
+  }
+
+  stage.labels {
+    values = {
+      request_id = ""
+      user_id = ""
+      path = ""
+      client_ip = ""
+      pod = ""
+    }
+  }
+}
+
+discovery.relabel "pods" {
+  targets = []
+
+  rule {
+    target_label = "pod_uid"
+    replacement = "__meta_kubernetes_pod_uid"
+  }
+}
