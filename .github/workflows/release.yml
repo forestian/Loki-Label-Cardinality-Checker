@@ -6,7 +6,7 @@ on:
       - "v*"
   workflow_dispatch:
     inputs:
-      tag:
+      tag_name:
         description: "Release tag to build and upload assets for, for example v1.0.0"
         required: true
         type: string
@@ -29,7 +29,7 @@ jobs:
         shell: bash
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            VERSION="${{ inputs.tag }}"
+            VERSION="${{ inputs.tag_name }}"
           else
             VERSION="${GITHUB_REF_NAME}"
           fi
@@ -164,10 +164,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ needs.prepare.outputs.version }}
         run: |
-          if gh release view "${VERSION}" --repo "${GITHUB_REPOSITORY}" >/dev/null 2>&1; then
-            echo "Uploading assets to existing release ${VERSION}"
-          else
-            gh release create "${VERSION}" --repo "${GITHUB_REPOSITORY}" --title "${VERSION}" --generate-notes
+          if ! gh release view "${VERSION}" --repo "${GITHUB_REPOSITORY}" >/dev/null 2>&1; then
+            echo "Release ${VERSION} does not exist. Create the release first, then rerun this workflow." >&2
+            exit 1
           fi
 
-          gh release upload "${VERSION}" dist/*.tar.gz dist/checksums.txt --repo "${GITHUB_REPOSITORY}" --clobber
+          echo "Uploading assets to existing release ${VERSION}"
+          gh release upload "${VERSION}" dist/*.tar.gz dist/checksums.txt --repo "${GITHUB_REPOSITORY}"
