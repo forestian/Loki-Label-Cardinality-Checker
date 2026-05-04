@@ -17,6 +17,26 @@ go run . version
 go run . check --file examples/promtail-bad.yaml
 ```
 
+## Install from GitHub Releases
+
+Download a prebuilt binary from the GitHub Releases page.
+
+Linux/macOS:
+
+```sh
+tar -xzf <archive>.tar.gz
+chmod +x loki-label-checker
+./loki-label-checker version
+```
+
+Windows:
+
+Download the Windows archive, extract it, and run:
+
+```powershell
+loki-label-checker.exe version
+```
+
 ## Commands
 
 ```sh
